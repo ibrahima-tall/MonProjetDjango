@@ -9,7 +9,6 @@ db.sqlite3
 venv/
 env/
 .venv/
-
 # VS Code
 .vscode/
 
