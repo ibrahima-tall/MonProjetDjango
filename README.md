@@ -1,109 +1,214 @@
- MonProjetDjango - Gestion des Étudiants
+# MonProjetDjango — API REST et intégration de paiements
 
-Description
+**Projet Backend Python / Django — Ibrahima Tall**
 
-MonProjetDjango est une application web développée avec **Python** et **Django** permettant de gérer les informations des étudiants. Cette application implémente les opérations **CRUD** (Create, Read, Update, Delete).
+## Présentation
 
- Fonctionnalités
+MonProjetDjango est une application développée avec **Python** et **Django** qui combine la gestion des étudiants et la mise en pratique de l'intégration d'API REST et de systèmes de paiement.
 
-- Ajouter un étudiant
-- Afficher la liste des étudiants
-- Modifier les informations d'un étudiant
-- Supprimer un étudiant
-- Stockage des données avec SQLite
-- Interface réalisée avec Bootstrap
+Le projet met en œuvre plusieurs mécanismes utilisés dans les applications backend : création de transactions, validation des données, sécurisation des webhooks, génération de QR codes, rapprochement de paiements et tests automatisés.
 
- Technologies utilisées
+## Fonctionnalités principales
 
-- Python 3
-- Django
+### 1. Gestion des étudiants
+- Ajouter un étudiant.
+- Afficher la liste des étudiants.
+- Modifier les informations d'un étudiant.
+- Supprimer un étudiant.
+- Stocker les données avec SQLite.
+
+### 2. API REST
+- Consulter la liste des étudiants au format JSON.
+- Consommer une API externe avec la bibliothèque Requests.
+- Retourner des réponses JSON structurées.
+- Gérer les erreurs et les méthodes HTTP non autorisées sur les endpoints concernés.
+
+### 3. Gestion des paiements
+- Créer une transaction de paiement.
+- Générer un identifiant unique de transaction.
+- Gérer les statuts PENDING, SUCCESS et FAILED.
+- Utiliser le franc CFA (XOF).
+- Générer un QR code associé à une transaction.
+
+### 4. Sécurisation des webhooks
+- Vérifier les signatures avec HMAC SHA256.
+- Utiliser une clé secrète stockée dans un fichier d'environnement.
+- Comparer les signatures de manière sécurisée.
+- Éviter le traitement répété d'un même événement grâce à l'idempotence.
+- Gérer les événements de paiement et les conflits de transactions.
+
+### 5. Rapprochement des paiements
+- Lire un relevé de paiements au format CSV.
+- Comparer les transactions du relevé avec celles de la base Django.
+- Détecter les transactions absentes et les doublons.
+- Générer un rapport d'anomalies CSV.
+
+### 6. Tests automatisés
+Le projet comprend six tests automatisés couvrant notamment :
+- La création d'une transaction valide.
+- Le rejet d'un montant invalide.
+- Le rejet d'une devise non prise en charge.
+- La limitation du nombre de requêtes.
+- Le rejet d'une signature webhook invalide.
+- La validation d'un webhook et la détection des événements dupliqués.
+
+## Technologies utilisées
+
+- Python 3.13
+- Django 6.0.7
 - SQLite
-- HTML5
-- CSS3
-- Bootstrap
-- Git & GitHub
+- Requests
+- python-dotenv
+- qrcode
+- Pillow
+- HTML5 / CSS3 / Bootstrap
+- Git et GitHub
 
- Structure du projet
+## Principaux endpoints API
 
-```
-MonProjetDjango/
-│
-├── Documentation/
-│   ├── Documentation_Projet_Django_Gestion_Etudiants.docx
-│   ├── Documentation_Installation_Python_Django_CLI.docx
-│   └── Captures/
-│
-├── etudiant/
-├── MonProjetDjango/
-├── manage.py
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+| Méthode | Endpoint | Description |
+|---|---|---|
+| GET | `/api/students/` | Liste des étudiants en JSON |
+| GET | `/api/external/` | Consommation d'une API externe |
+| POST | `/api/payment/create/` | Création d'une transaction |
+| POST | `/api/webhook/payment/` | Réception d'un événement de paiement |
+| GET | `/api/payment/qr/<transaction_id>/` | Génération du QR code d'une transaction |
 
- Installation
+Les méthodes indiquées correspondent à l'utilisation prévue des endpoints dans le projet.
 
- 1. Cloner le dépôt
+## Installation
+
+### 1. Cloner le dépôt
 
 ```bash
 git clone https://github.com/ibrahima-tall/MonProjetDjango.git
 ```
 
- 2. Accéder au projet
+### 2. Accéder au projet
 
 ```bash
 cd MonProjetDjango
 ```
 
- 3. Installer les dépendances
+### 3. Créer un environnement virtuel
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
 ```
 
- 4. Appliquer les migrations
+### 4. Activer l'environnement virtuel
+
+Sous Windows PowerShell :
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Installer les dépendances
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 6. Configurer les variables d'environnement
+
+Créer un fichier `.env` à la racine du projet et y définir une clé secrète :
+
+```env
+WEBHOOK_SECRET=remplacer_par_une_cle_secrete_personnelle
+```
+
+Ne jamais publier le fichier `.env` sur GitHub.
+
+### 7. Appliquer les migrations
 
 ```bash
 python manage.py migrate
 ```
 
- 5. Lancer le serveur
+### 8. Vérifier le projet
+
+```bash
+python manage.py check
+```
+
+### 9. Lancer le serveur
 
 ```bash
 python manage.py runserver
 ```
 
-Ouvrir ensuite :
+L'application sera accessible à l'adresse :
 
-```
 http://127.0.0.1:8000/
+
+## Exécuter les tests
+
+Pour lancer les tests automatisés :
+
+```bash
+python manage.py test etudiant
 ```
 
- Captures d'écran
+Le projet dispose de six tests automatisés validés pendant le développement.
 
-Les captures d'écran se trouvent dans :
+## Structure du projet
 
+```text
+MonProjetDjango/
+│
+├── Documentation/
+│
+├── etudiant/
+│   ├── management/
+│   ├── migrations/
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
+│
+├── MonProjetDjango/
+│   ├── settings.py
+│   ├── urls.py
+│   └── releve_paiements.csv
+│
+├── logs/
+│
+├── export_anomalies.py
+├── reconciliation.py
+├── releve_paiements.csv
+├── rapport_anomalies.csv
+├── API_DOCUMENTATION.md
+├── requirements.txt
+├── manage.py
+├── README.md
+└── .gitignore
 ```
-Documentation/Captures/
-```
 
-- Accueil
-- Ajout d'un étudiant
-- Modification
-- Suppression
+## Sécurité et limites
 
- Documentation
+Ce projet constitue un environnement pratique de développement et de démonstration.
 
-La documentation complète est disponible dans le dossier **Documentation**.
+- Les paiements sont simulés : aucune transaction réelle Wave ou Orange Money n'est exécutée.
+- Les secrets sont configurés dans un fichier `.env` non publié.
+- La limitation des requêtes protège les endpoints concernés contre les appels excessifs.
+- Le projet utilise SQLite pour le développement. Une base PostgreSQL et un cache partagé comme Redis sont à envisager pour un déploiement en production.
+- Les données CSV fournies servent aux exercices de rapprochement.
 
- Auteur
+## Documentation technique
+
+La documentation détaillée des endpoints, des paramètres, des réponses JSON et du mécanisme de sécurisation des webhooks est disponible dans :
+
+`API_DOCUMENTATION.md`
+
+## Auteur
 
 **Ibrahima Tall**
 
-Étudiant en Développement Web & Mobile
+Étudiant en Développement Web et Mobile
+ISEP de Thiès — Sénégal
 
-ISEP Thiès
+GitHub : [ibrahima-tall](https://github.com/ibrahima-tall)
 
- Licence
+## Licence
 
-Projet académique réalisé dans le cadre d'un apprentissage de Django.
+Projet académique et personnel réalisé dans le cadre de l'apprentissage du développement backend avec Python et Django.

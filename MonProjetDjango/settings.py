@@ -1,3 +1,11 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+API_DEMO_KEY = os.getenv('API_DEMO_KEY')
+WEBHOOK_SECRET = os.getenv('WEBHOOK_SECRET')
+
 """
 Django settings for MonProjetDjango project.
 
@@ -14,6 +22,10 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Limites de sécurité des requêtes
+DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024  # 1 Mo
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 1000
 
 
 # Quick-start development settings - unsuitable for production
@@ -116,3 +128,54 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# Configuration des journaux (LOGGING)
+
+LOG_DIR = BASE_DIR / "logs"
+LOG_DIR.mkdir(exist_ok=True)
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+
+    "formatters": {
+        "payment_format": {
+            "format": (
+                "{levelname} | {asctime} | "
+                "{name} | {message}"
+            ),
+            "style": "{",
+        },
+    },
+
+    "handlers": {
+        "payment_file": {
+            "level": "INFO",
+            "class": "logging.FileHandler",
+            "filename": LOG_DIR / "payment.log",
+            "encoding": "utf-8",
+            "formatter": "payment_format",
+        },
+    },
+
+    "loggers": {
+        "payments": {
+            "handlers": ["payment_file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
+
+# ==========================================
+# CONFIGURATION DU CACHE
+# ==========================================
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'mon-projet-django-cache',
+        'TIMEOUT': 60,
+    }
+}

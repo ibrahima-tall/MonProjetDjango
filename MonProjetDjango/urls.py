@@ -1,3 +1,5 @@
+from etudiant import views
+
 """
 URL configuration for MonProjetDjango project.
 
@@ -18,7 +20,15 @@ from django.contrib import admin
 from django.urls import path
 from etudiant import views
 
-urlpatterns = [
+urlpatterns = [path('api/students/', views.api_students, name='api_students'),
+               path('api/external/', views.external_api, name='external_api'),
+               path('api/webhook/payment/', views.payment_webhook, name='payment_webhook'),
+               path('api/payment/create/', views.create_payment, name='create_payment'),
+               path(
+    'api/payment/qr/<str:transaction_id>/',
+    views.payment_qr,
+    name='payment_qr'
+),
     path('admin/', admin.site.urls),
     path('' ,views.add_show, name = "addandshow"),
     path('delete/<int:id>/', views.delete_data, name="deletedata"),

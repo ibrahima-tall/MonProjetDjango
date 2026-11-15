@@ -2,15 +2,41 @@
 __pycache__/
 *.py[cod]
 
-# SQLite
+# Base de données SQLite
 db.sqlite3
 
 # Environnement virtuel
 venv/
 env/
 .venv/
+
 # VS Code
 .vscode/
 
-# Windows
+# Fichiers système
+.DS_Store
 Thumbs.db
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Certificats et clés privées
+*.pem
+*.key
+
+# Fichiers de sauvegarde
+*_backup.py
+*.bak
+*.old
+
+# Fichiers temporaires et journaux
+*.log
+*.tmp
+
+# Toutes les sauvegardes Python
+*backup*.py
+# Fichiers CSV contenant des donn�es de transactions priv�es
+releve_paiements.csv
+rapport_anomalies.csv
